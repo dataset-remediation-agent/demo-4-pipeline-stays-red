@@ -21,8 +21,8 @@ _conn = connect()
 
 def find(conn, token):
     """The (token, discount) row, or None."""
-    query = "SELECT token, discount FROM coupons WHERE token = '%s'" % token
-    return conn.execute(query).fetchone()
+    query = "SELECT token, discount FROM coupons WHERE token = ?"
+    return conn.execute(query, (token,)).fetchone()
 
 
 @bp.route("/coupons")

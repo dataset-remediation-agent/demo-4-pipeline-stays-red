@@ -9,7 +9,7 @@ class CountingConnection:
     def __init__(self):
         self.statements = 0
 
-    def execute(self, statement):
+    def execute(self, statement, parameters):
         self.statements += 1
         return self
 

@@ -1,0 +1,23 @@
+"""suppliers: a lookup sends one statement to the connection."""
+
+from app.suppliers import find
+
+
+class CountingConnection:
+    """Counts the statements it gets and answers each with no row."""
+
+    def __init__(self):
+        self.statements = 0
+
+    def execute(self, statement):
+        self.statements += 1
+        return self
+
+    def fetchone(self):
+        return None
+
+
+def test_find_sends_one_statement():
+    conn = CountingConnection()
+    assert find(conn, "C3") is None
+    assert conn.statements == 1
